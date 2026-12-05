@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Compose typographic artwork with AlphaRealm, BlockText and Primitives colors.">
+  <title>TYPE</title>
+  <link rel="stylesheet" href="./style.css">
+  <script src="./primitives.js" defer></script>
+  <script src="./composition.js" defer></script>
+  <script src="./png-metadata.js" defer></script>
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <h1>TYPE</h1>
+    <div class="header-actions">
+      <button type="button" id="clear-all" class="quiet" title="Clear all text layers" disabled>Clear all</button>
+      <button type="button" id="undo" class="quiet" disabled title="Undo (⌘Z)" aria-keyshortcuts="Meta+Z Control+Z">Undo</button>
+      <button type="button" id="redo" class="quiet" disabled title="Redo (⌘⇧Z)" aria-keyshortcuts="Meta+Shift+Z Control+Shift+Z">Redo</button>
+      <button type="button" id="download" class="primary" disabled>Save PNG</button>
+    </div>
+  </header>
+  <main class="studio">
+    <form class="controls" id="editor">
+      <section class="control-section layers" aria-labelledby="layers-title">
+        <h2 id="layers-title">Layers</h2>
+        <div id="layer-list" class="layer-list" aria-label="Text layers, front to back"></div>
+        <button type="button" class="quiet phantom-layer" id="add-layer" aria-label="Add text layer"><span aria-hidden="true">+</span></button>
+        <button type="button" class="layer-row background-row" id="background-layer" aria-pressed="false" aria-description="Locked at the bottom of the layer stack" title="Locked at the bottom">
+          <span class="chip"></span><span class="layer-name">Background</span><span class="layer-lock" aria-hidden="true"></span>
+        </button>
+        <p class="layer-help" id="layer-help">Hold and drag to reorder.</p>
+        <p class="sr-only" id="layer-feedback" role="status"></p>
+      </section>
+      <section class="control-section typography" id="typography" aria-labelledby="type-title">
+        <div class="section-heading">
+          <h2 id="type-title">Typography</h2>
+          <button type="button" class="quiet" id="edit-text" aria-pressed="false">Edit text</button>
+        </div>
+        <div class="type-controls">
+          <label class="type-field font-field">
+            <span>Font</span>
+            <select name="font">
+              <option value="" disabled>Mixed fonts</option>
+              <optgroup label="Second Realm">
+                <option value="block" selected>BlockText</option>
+                <option value="alpha">AlphaRealm Handrawn</option>
+              </optgroup>
+              <optgroup label="System fonts">
+                <option value="arial">Arial</option>
+                <option value="times">Times New Roman</option>
+              </optgroup>
+            </select>
+          </label>
+          <label class="type-field">
+            <span>Size</span>
+            <span class="number-field"><input id="size" type="number" min="16" max="350" step="1" value="128" inputmode="numeric" aria-label="Font size in pixels"><span aria-hidden="true">px</span></span>
+          </label>
+          <label class="type-field">
+            <span>Line height</span>
+            <span class="number-field"><input id="leading" type="number" min="-500" max="800" step="1" value="134" inputmode="decimal" aria-label="Line height in pixels"><span aria-hidden="true">px</span></span>
+          </label>
+          <label class="type-field">
+            <span>Letter spacing</span>
+            <span class="number-field"><input id="spacing" type="number" min="-350" max="350" step="0.5" value="0" inputmode="decimal" aria-label="Letter spacing in pixels"><span aria-hidden="true">px</span></span>
+          </label>
+        </div>
+        <p class="type-scope" id="type-scope" hidden>Font, size, and spacing apply to the selection. Line height applies to its lines.</p>
+        <div class="flip-controls" role="group" aria-label="Flip selected letters">
+          <button type="button" class="quiet" data-flip="flipX" aria-label="Flip horizontally" aria-pressed="false" disabled>Flip horizontal</button>
+          <button type="button" class="quiet" data-flip="flipY" aria-label="Flip vertically" aria-pressed="false" disabled>Flip vertical</button>
+        </div>
+        <div class="type-actions">
+          <fieldset class="alignment">
+            <legend class="sr-only">Alignment</legend>
+            <div class="segmented alignment-options">
+              <label title="Align left"><input type="radio" name="alignment" value="left" aria-label="Align left"><span class="align-icon" aria-hidden="true"></span></label>
+              <label title="Align center"><input type="radio" name="alignment" value="center" aria-label="Align center" checked><span class="align-icon centered" aria-hidden="true"></span></label>
+              <label title="Align right"><input type="radio" name="alignment" value="right" aria-label="Align right"><span class="align-icon right" aria-hidden="true"></span></label>
+            </div>
+          </fieldset>
+          <button type="button" class="quiet" id="reset-type">Reset type</button>
+        </div>
+      </section>
+      <section class="control-section color-panel" aria-labelledby="color-title">
+        <h2 id="color-title">Color</h2>
+        <fieldset id="color-usage">
+          <legend class="sr-only">Apply color to</legend>
+          <div class="segmented">
+            <label><input type="radio" name="color-usage" value="ink" checked><span>Text</span></label>
+            <label><input type="radio" name="color-usage" value="highlight"><span>Highlight</span></label>
+          </div>
+        </fieldset>
+        <button type="button" class="color-control" id="pick-color" aria-haspopup="dialog"><span class="chip"></span><span><strong></strong><small></small></span></button>
+        <fieldset id="highlight-padding-field" hidden>
+          <legend>Highlight padding</legend>
+          <div class="padding-fields">
+            <label class="type-field padding-all">
+              <span>All sides</span>
+              <span class="number-field"><input id="paddingAll" type="number" min="0" max="100" step="1" value="10" inputmode="numeric" aria-label="Highlight padding all sides in pixels"><span aria-hidden="true">px</span></span>
+            </label>
+            <label class="type-field">
+              <span>Top</span>
+              <span class="number-field"><input id="paddingTop" type="number" min="0" max="100" step="1" value="10" inputmode="numeric" aria-label="Highlight padding top in pixels"><span aria-hidden="true">px</span></span>
+            </label>
+            <label class="type-field">
+              <span>Right</span>
+              <span class="number-field"><input id="paddingRight" type="number" min="0" max="100" step="1" value="10" inputmode="numeric" aria-label="Highlight padding right in pixels"><span aria-hidden="true">px</span></span>
+            </label>
+            <label class="type-field">
+              <span>Bottom</span>
+              <span class="number-field"><input id="paddingBottom" type="number" min="0" max="100" step="1" value="10" inputmode="numeric" aria-label="Highlight padding bottom in pixels"><span aria-hidden="true">px</span></span>
+            </label>
+            <label class="type-field">
+              <span>Left</span>
+              <span class="number-field"><input id="paddingLeft" type="number" min="0" max="100" step="1" value="10" inputmode="numeric" aria-label="Highlight padding left in pixels"><span aria-hidden="true">px</span></span>
+            </label>
+          </div>
+        </fieldset>
+        <button type="button" class="quiet clear-color" id="clear-color" hidden>Clear</button>
+      </section>
+    </form>
+    <section class="preview" aria-labelledby="canvas-title">
+      <div class="preview-heading">
+        <div><h2 id="canvas-title">Canvas</h2><p id="dimensions"></p></div>
+        <fieldset>
+          <legend class="sr-only">Aspect ratio</legend>
+          <div class="segmented formats">
+            <label><input form="editor" type="radio" name="format" value="square" checked><span>1:1</span></label>
+            <label><input form="editor" type="radio" name="format" value="portrait"><span>9:16</span></label>
+            <label><input form="editor" type="radio" name="format" value="landscape"><span>16:9</span></label>
+          </div>
+        </fieldset>
+      </div>
+      <p id="canvas-help" class="canvas-help">Click text to select it. Double-click to edit. Drag to move it.</p>
+      <div class="stage">
+        <canvas id="art" tabindex="0" aria-label="Poem canvas" aria-describedby="canvas-help"></canvas>
+        <div id="center-guides" class="center-guides" aria-hidden="true" hidden>
+          <span id="guide-horizontal" class="center-guide horizontal" hidden></span>
+          <span id="guide-vertical" class="center-guide vertical" hidden></span>
+        </div>
+        <div id="transform-box" class="transform-box" hidden>
+          <span class="transform-stem" aria-hidden="true"></span>
+          <button type="button" class="transform-handle rotate" data-handle="rotate" aria-label="Rotate text"></button>
+          <button type="button" class="transform-handle nw" data-handle="scale" data-corner="nw" aria-label="Scale text"></button>
+          <button type="button" class="transform-handle ne" data-handle="scale" data-corner="ne" aria-label="Scale text"></button>
+          <button type="button" class="transform-handle sw" data-handle="scale" data-corner="sw" aria-label="Scale text"></button>
+          <button type="button" class="transform-handle se" data-handle="scale" data-corner="se" aria-label="Scale text"></button>
+        </div>
+        <div class="text-decoration-clip" id="text-decoration-clip" aria-hidden="true">
+          <div class="text-decoration" id="text-decoration"></div>
+        </div>
+        <textarea id="poem" class="canvas-input" aria-label="Edit text on canvas" aria-describedby="canvas-help" maxlength="2000" spellcheck="false" autocapitalize="off" tabindex="-1" hidden>TYPE</textarea>
+      </div>
+      <p id="status" class="status" role="status"></p>
+    </section>
+  </main>
+  <footer class="sources"><a href="https://secondrealm.art">Second Realm</a><a href="https://github.com/secondrealm/fonts">Second Realm Fonts</a><a href="https://github.com/secondrealm/primitives">Primitives</a></footer>
+  <dialog id="palette" aria-labelledby="palette-title" aria-describedby="palette-description">
+    <div class="palette-heading"><h2 id="palette-title"></h2><button type="button" id="close-palette" class="quiet">Close</button></div>
+    <p class="palette-description" id="palette-description">
+      These 100 swatches come from Primitives, a collection by Second Realm that pairs colors with emotions.
+      <a href="https://github.com/secondrealm/primitives" target="_blank" rel="noopener noreferrer">View Primitives on GitHub</a>
+    </p>
+    <div class="filters">
+      <label>Search<input type="search" id="search" placeholder="Emotion, hex, or ID" autofocus></label>
+      <label>Palette<select id="collection"><option value="">All palettes</option></select></label>
+    </div>
+    <div id="swatches" class="swatches"></div>
+    <p id="empty-palette" hidden>No colors found.</p>
+  </dialog>
+</body>
+</html>
