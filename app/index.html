@@ -5,6 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Compose typographic artwork with AlphaRealm, BlockText and Primitives colors.">
   <title>TYPE</title>
+  <script>
+    // The website serves this file at a slashless URL through a Vercel rewrite.
+    if (window.location.pathname === "/tools/type") {
+      const base = document.createElement("base");
+      base.href = "/tools/type/";
+      document.head.append(base);
+    }
+  </script>
   <link rel="stylesheet" href="./style.css">
   <script src="./primitives.js" defer></script>
   <script src="./composition.js" defer></script>
