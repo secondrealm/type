@@ -2,7 +2,7 @@
 
 TYPE is a browser-based creative tool for making typographic art by [Second Realm](https://secondrealm.art). Set words in BlockText, AlphaRealm Handrawn, or system fonts, build up text layers, and export your composition as a PNG.
 
-[Open the live app](https://secondrealm.art/tools/type) · [Open the standalone deployment](https://type-two-eta.vercel.app/)
+[Open the live app](https://secondrealm.art/tools/type)
 
 ![TYPE editor with typography and layer controls beside the canvas](docs/type-editor.jpg)
 
