@@ -2,7 +2,7 @@
 
 TYPE is a browser-based creative tool for making typographic art by [Second Realm](https://secondrealm.art). Set words in BlockText, AlphaRealm Handrawn, or system fonts, build up text layers, and export your composition as a PNG.
 
-[Open the live app](https://secondrealm.art/tools/type)
+[Open the live app](https://secondrealm.art/tools/type) · [Open the standalone deployment](https://type-two-eta.vercel.app/)
 
 ![TYPE editor with typography and layer controls beside the canvas](docs/type-editor.jpg)
 
@@ -39,6 +39,10 @@ node --test
 ```
 
 Please include a small reproduction and your browser version when reporting a bug.
+
+## Deployment
+
+TYPE deploys from this repository to Vercel through the native Git integration. See [deployment and website integration](docs/architecture.md#deployment-and-website-integration) for the project settings and the public route.
 
 ## License
 

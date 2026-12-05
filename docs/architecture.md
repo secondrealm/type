@@ -28,3 +28,26 @@ The standalone version was extracted from the TYPE page and its static assets in
 - The canvas has three fixed sizes and PNG is the export format. The editor allows up to 2,000 characters per text layer and keeps up to 100 undo entries.
 - The bundled fonts cover a defined glyph set. For unsupported characters, use Arial or Times New Roman. Their availability and fallback metrics depend on the operating system and browser.
 - PNG metadata is readable without the app. It contains the text of every layer along with the visual settings. Other image tools or platforms may strip it.
+
+## Deployment and website integration
+
+The canonical source is [secondrealm/type](https://github.com/secondrealm/type). The Vercel project is [type](https://vercel.com/secondrealms-projects/type) under the `secondrealms-projects` team.
+
+| Setting | Value |
+| --- | --- |
+| Repository / production branch | `secondrealm/type` / `main` |
+| Framework preset | Other |
+| Root directory | `app` |
+| Install and build commands | Empty |
+| Output directory | `.` relative to `app` |
+| App environment variables | None |
+| Stable Vercel origin | [type-two-eta.vercel.app](https://type-two-eta.vercel.app/) |
+| Public entry point | [secondrealm.art/tools/type](https://secondrealm.art/tools/type) |
+
+The Second Realm website rewrites `/tools/type` to `https://type-two-eta.vercel.app/`, and `/tools/type/:asset*` to `https://type-two-eta.vercel.app/:asset*`. It serves the editor at the existing URL, including its styles, scripts, and fonts. The standalone document sets a base only for the slashless website path so that its relative assets still work at the standalone root and at the trailing-slash URL. Static responses require cache revalidation.
+
+For local work, serve `app/` and run `node --test` as described in the README. To test the app through the local website, set `TYPE_DEV_ORIGIN` in that checkout to your local TYPE server. The default points at the standalone production deployment.
+
+Push a topic branch to get a Vercel preview, then check it in a browser and run the tests. A push to `main` deploys automatically to the stable origin. Routine app updates only need a change in this repository. The main website is deployed separately when its own routing or content changes.
+
+For releases, tag the verified production commit using a new version and attach a fresh standalone ZIP with `app/` and the license notices. Published tags and release assets are kept as they were released.
