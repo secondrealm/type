@@ -44,7 +44,7 @@ The canonical source is [secondrealm/type](https://github.com/secondrealm/type).
 | Stable Vercel origin | [type-two-eta.vercel.app](https://type-two-eta.vercel.app/) |
 | Public entry point | [secondrealm.art/tools/type](https://secondrealm.art/tools/type) |
 
-The Second Realm website rewrites `/tools/type` to `https://type-two-eta.vercel.app/`, and `/tools/type/:asset*` to `https://type-two-eta.vercel.app/:asset*`. It serves the editor at the existing URL, including its styles, scripts, and fonts. The standalone document sets a base only for the slashless website path so that its relative assets still work at the standalone root and at the trailing-slash URL. Static responses require cache revalidation.
+The Second Realm website rewrites `/tools/type` to `https://type-two-eta.vercel.app/`, and `/tools/type/:asset*` to `https://type-two-eta.vercel.app/:asset*`. It serves the editor at the existing URL, including its styles, scripts, and fonts. The standalone document resolves its editor assets against `/tools/type/` on the slashless website path and relative to the document everywhere else. It keeps asset URLs in an inert template until their base is known, which prevents the browser from preloading the wrong paths. Static responses require cache revalidation.
 
 For local work, serve `app/` and run `node --test` as described in the README. To test the app through the local website, set `TYPE_DEV_ORIGIN` in that checkout to your local TYPE server. The default points at the standalone production deployment.
 

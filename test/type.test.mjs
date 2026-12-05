@@ -22,7 +22,7 @@ test('all app resources resolve under a subdirectory without external dependenci
   const refs = [
     ...[...html.matchAll(/<(?:script|link)[^>]+(?:src|href)="([^"]+)"/g)].map((match) => match[1]),
     ...[...css.matchAll(/url\(["']?([^"'\)]+)["']?\)/g)].map((match) => match[1]),
-  ];
+  ].filter((ref) => ref !== "data:,");
   assert.equal(refs.length, 7);
   const hostedApp = new URL('https://example.test/subdirectory/type/');
   for (const ref of refs) {

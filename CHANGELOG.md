@@ -1,5 +1,9 @@
 # Changelog
 
+## v1.0.2 — 2026-12-05
+
+- Resolve the editor’s asset URLs before loading them so the slashless website URL produces no speculative requests to the wrong paths.
+
 ## v1.0.1 — 2026-12-05
 
 - Configure the static Vercel deployment and preserve the website editor's slashless URL and Tools footer link.

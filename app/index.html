@@ -5,19 +5,34 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Compose typographic artwork with AlphaRealm, BlockText and Primitives colors.">
   <title>TYPE</title>
-  <script>
-    // The website serves this file at a slashless URL through a Vercel rewrite.
-    if (window.location.pathname === "/tools/type") {
-      const base = document.createElement("base");
-      base.href = "/tools/type/";
-      document.head.append(base);
+  <link rel="icon" href="data:,">
+  <template id="type-assets">
+    <link rel="stylesheet" href="./style.css">
+    <script src="./primitives.js"></script>
+    <script src="./composition.js"></script>
+    <script src="./png-metadata.js"></script>
+    <script src="./app.js"></script>
+  </template>
+  <script type="module">
+    // Keep URLs inert until the browser knows the public asset base.
+    const base = new URL(location.pathname === "/tools/type" ? "/tools/type/" : "./", location.href);
+    const assets = document.querySelector("#type-assets").content;
+    const stylesheet = assets.querySelector("link").cloneNode();
+    stylesheet.href = new URL(stylesheet.getAttribute("href"), base);
+    const styled = new Promise((resolve) => {
+      stylesheet.addEventListener("load", resolve, { once: true });
+      stylesheet.addEventListener("error", resolve, { once: true });
+    });
+    document.head.append(stylesheet);
+    await styled;
+
+    for (const asset of assets.querySelectorAll("script")) {
+      const script = document.createElement("script");
+      script.async = false;
+      script.src = new URL(asset.getAttribute("src"), base);
+      document.head.append(script);
     }
   </script>
-  <link rel="stylesheet" href="./style.css">
-  <script src="./primitives.js" defer></script>
-  <script src="./composition.js" defer></script>
-  <script src="./png-metadata.js" defer></script>
-  <script src="./app.js" defer></script>
 </head>
 <body>
   <header class="site-header">
