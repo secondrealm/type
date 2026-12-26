@@ -1,5 +1,9 @@
 # Changelog
 
+## v1.1.0
+
+- Added Help Menu Ink Black to the Second Realm font menu. Apply it to an entire layer or selected text and export the result as a PNG.
+
 ## v1.0.2 — 2026-12-05
 
 - Resolve the editor’s asset URLs before loading them so the slashless website URL produces no speculative requests to the wrong paths.

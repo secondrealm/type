@@ -6,6 +6,11 @@
   font-family: "AlphaRealm Handrawn";
   src: url("fonts/AlphaRealm-Handrawn-Regular.woff2") format("woff2");
 }
+/* The Black cut is the only face in this standalone canvas family. */
+@font-face {
+  font-family: "Help Menu Ink Black";
+  src: url("fonts/HelpMenuInk-Black.woff2") format("woff2");
+}
 :root {
   color-scheme: light;
   font-family: system-ui, sans-serif;

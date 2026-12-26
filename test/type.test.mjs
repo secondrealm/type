@@ -23,7 +23,8 @@ test('all app resources resolve under a subdirectory without external dependenci
     ...[...html.matchAll(/<(?:script|link)[^>]+(?:src|href)="([^"]+)"/g)].map((match) => match[1]),
     ...[...css.matchAll(/url\(["']?([^"'\)]+)["']?\)/g)].map((match) => match[1]),
   ].filter((ref) => ref !== "data:,");
-  assert.equal(refs.length, 7);
+  assert.equal(refs.length, 8);
+  assert.ok(refs.includes("fonts/HelpMenuInk-Black.woff2"));
   const hostedApp = new URL('https://example.test/subdirectory/type/');
   for (const ref of refs) {
     assert.ok(new URL(ref, hostedApp).href.startsWith(hostedApp.href), ref);

@@ -12,7 +12,7 @@ The standalone version was extracted from the TYPE page and its static assets in
 | `app/composition.js` | Text editing ranges, word wrapping, layout, and fit calculations |
 | `app/png-metadata.js` | UTF-8 PNG metadata chunks and checksums |
 | `app/primitives.js` | The 100 bundled Primitives swatches |
-| `app/fonts/` | The two custom WOFF2 files and their OFL notice |
+| `app/fonts/` | The three custom WOFF2 files and their OFL notice |
 | `test/type.test.mjs` | Dependency-free tests for standalone assets, text composition, and PNG metadata |
 
 ## Dependencies and distribution
@@ -26,6 +26,7 @@ The standalone version was extracted from the TYPE page and its static assets in
 
 - Editor state and undo history are kept in memory. Save a PNG before closing or reloading the page. The editor has no project import feature, even though the PNG contains the versioned project data.
 - The canvas has three fixed sizes and PNG is the export format. The editor allows up to 2,000 characters per text layer and keeps up to 100 undo entries.
+- [Help Menu Ink Black](https://github.com/secondrealm/fonts/tree/8bf3b44/font/help-menu-ink) includes 381 mapped characters. Use precomposed accented letters.
 - The bundled fonts cover a defined glyph set. For unsupported characters, use Arial or Times New Roman. Their availability and fallback metrics depend on the operating system and browser.
 - PNG metadata is readable without the app. It contains the text of every layer along with the visual settings. Other image tools or platforms may strip it.
 

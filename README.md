@@ -1,6 +1,6 @@
 # TYPE
 
-TYPE is a browser-based creative tool for making typographic art by [Second Realm](https://secondrealm.art). Set words in BlockText, AlphaRealm Handrawn, or system fonts, build up text layers, and export your composition as a PNG.
+TYPE is a browser-based creative tool for making typographic art by [Second Realm](https://secondrealm.art). Set words in BlockText, AlphaRealm Handrawn, Help Menu Ink Black, or system fonts, build up text layers, and export your composition as a PNG.
 
 [Open the live app](https://secondrealm.art/tools/type)
 
@@ -46,4 +46,4 @@ TYPE deploys from this repository to Vercel through the native Git integration. 
 
 ## License
 
-TYPE's application code and documentation are available under the [MIT License](LICENSE). [Primitives](https://github.com/secondrealm/primitives) is distributed under its [own MIT notice](app/primitives-LICENSE.txt). BlockText and AlphaRealm Handrawn are distributed under the [SIL Open Font License 1.1](app/fonts/OFL.txt). Arial and Times New Roman are system font choices and are supplied by the user's environment.
+TYPE's application code and documentation are available under the [MIT License](LICENSE). [Primitives](https://github.com/secondrealm/primitives) is distributed under its [own MIT notice](app/primitives-LICENSE.txt). BlockText, AlphaRealm Handrawn, and Help Menu Ink Black are distributed under the [SIL Open Font License 1.1](app/fonts/OFL.txt). Arial and Times New Roman are system font choices and are supplied by the user's environment.

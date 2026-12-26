@@ -18,6 +18,16 @@ const typefaces = {
     stack: '"AlphaRealm Handrawn"',
     glyphs: new Set(commonGlyphs + "!\"#$%&'()*+,-./:;=?@[\\]^_{|}~«»–—"),
   },
+  helpMenuInk: {
+    family: "Help Menu Ink Black",
+    stack: '"Help Menu Ink Black"',
+    // Printable ASCII, Latin-1, Latin Extended-A and the remaining mapped glyphs.
+    glyphs: new Set([
+      ...Array.from({ length: 95 }, (_, i) => String.fromCodePoint(32 + i)),
+      ...Array.from({ length: 224 }, (_, i) => String.fromCodePoint(160 + i)),
+      "\n", ..."ƒȘșȚțȷˇ˘˙˚˛˝ẀẁẂẃẄẅẞỲỳ‐‑‒–—‘’‚“”„†‡•…‰′″‹›⁄⁰⁴⁵⁶⁷⁸⁹€™←↑→↓−∞≠≤≥ﬁﬂ",
+    ]),
+  },
   arial: { family: "Arial", stack: "Arial, sans-serif" },
   times: { family: "Times New Roman", stack: '"Times New Roman", serif' },
 };
